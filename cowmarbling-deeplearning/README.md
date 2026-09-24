@@ -1,24 +1,24 @@
-# Beef Marbling Grade Classifier
+# 소고기 마블링 등급 분류기
 
-ResNet50 transfer-learning project for classifying beef marbling grades from images. It supports model training and live camera inference.
+이미지에서 소고기 마블링 등급을 분류하는 ResNet50 전이학습 프로젝트입니다. 모델 학습과 카메라를 이용한 실시간 추론을 지원합니다.
 
-## Project layout
+## 폴더 구조
 
 ```text
 .
-├── data/                 # One directory per class (for example: cow_1, cow_1++, cow_3)
-├── models/               # Generated model files and class-label metadata (ignored by Git)
-├── results/              # Example output image and presentation material
+├── data/                 # 등급별 이미지 폴더 (예: cow_1, cow_1++, cow_3)
+├── models/               # 학습 후 생성되는 모델과 등급 메타데이터 (Git 제외)
+├── results/              # 예시 결과 이미지와 발표 자료
 ├── src/
-│   ├── train.py          # Training entry point
-│   └── camera.py         # Live camera inference entry point
+│   ├── train.py          # 모델 학습 실행 파일
+│   └── camera.py         # 카메라 실시간 추론 실행 파일
 ├── requirements.txt
 └── .gitignore
 ```
 
-The repository includes one sample image per class because the original full dataset is large. Place the complete dataset under `data/`, preserving the class-directory structure.
+저장소에는 용량 문제로 등급별 샘플 이미지 1장만 포함되어 있습니다. 전체 데이터셋은 `data/` 아래에 같은 등급별 폴더 구조를 유지해 넣어 주세요.
 
-## Setup
+## 환경 설정
 
 ```bash
 python -m venv .venv
@@ -26,30 +26,30 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-## Train
+## 모델 학습
 
 ```bash
 python src/train.py --data-dir data --output models/cow_marbling_resnet.keras
 ```
 
-Useful options:
+주요 옵션:
 
 ```bash
 python src/train.py --epochs 30 --batch-size 16 --validation-split 0.2
-python src/train.py --weights none
+python src/train.py --weights none  # ImageNet 가중치 다운로드 없이 학습
 ```
 
-Training writes a matching `*.labels.json` file. Keep it with the model: camera inference uses it to show the correct grade.
+학습이 끝나면 모델 파일과 `*.labels.json` 등급 정보 파일이 함께 생성됩니다. 카메라 추론 시 올바른 등급명을 표시하려면 두 파일을 같은 위치에 보관해야 합니다.
 
-## Run live camera inference
+## 카메라 실시간 추론
 
 ```bash
 python src/camera.py --model models/cow_marbling_resnet.keras
 ```
 
-Press `q` in the camera window to quit. Use `--camera-index 1` when needed.
+카메라 창에서 `q` 키를 누르면 종료됩니다. 기본 카메라가 아닌 경우 `--camera-index 1`처럼 카메라 번호를 지정하세요.
 
-## Notes
+## 참고
 
-- The bright-region contour is a simple meat-area heuristic; tune `--brightness-threshold` and `--min-area` for your lighting.
-- Generated models are ignored by Git because they can be large.
+- 밝은 영역을 찾아 고기 부분을 추정하는 방식입니다. 조명 환경에 따라 `--brightness-threshold`, `--min-area` 값을 조절하세요.
+- 학습된 모델은 용량이 클 수 있어 Git에서 제외됩니다.
