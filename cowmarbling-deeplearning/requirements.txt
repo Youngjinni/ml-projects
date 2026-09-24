@@ -1,11 +1,3 @@
-Name : numpy
-Version : 1.26.4
-
-Name: tensorflow
-Version: 2.18.0
-
-Name: keras
-Version: 3.6.0
-
-Name: opencv-python
-Version: 4.10.0.84
+numpy==1.26.4
+tensorflow==2.18.0
+opencv-python==4.10.0.84
