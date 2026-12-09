@@ -1,3 +1,6 @@
-Due to capacity constraints, only one image per file was included.<br />
-The total number of images was 20,000, and the data required for image training was insufficient.<br />
-Therefore, we attempted to address this issue through data augmentation.
+# 데이터
+
+- 출처: [AI Hub](https://www.aihub.or.kr/) 소고기 이미지 데이터
+- 전체 약 20,000장 중 용량 문제로 등급별 샘플 1장씩만 올려 두었습니다.
+- 학습에 쓸 데이터가 부족해 데이터 증강(augmentation)으로 보완했습니다.
+- 원본 데이터는 AI Hub 이용 약관에 따라 직접 내려받아 같은 폴더 구조(`cow_1++`, `cow_1`, `cow_3`)로 넣어 주세요.
